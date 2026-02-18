@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slimme Schoolhulp Bot</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.chat-container {
+    width: 400px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-box {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.message {
+    margin: 10px 0;
+}
+
+.user {
+    text-align: right;
+    color: blue;
+}
+
+.bot {
+    text-align: left;
+    color: green;
+}
+
+.input-area {
+    display: flex;
+    border-top: 1px solid #ddd;
+}
+
+input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    outline: none;
+}
+
+button {
+    padding: 10px;
+    border: none;
+    background: #4CAF50;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #45a049;
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat-container">
+    <div class="chat-box" id="chatBox"></div>
+
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Typ hier je vraag...">
+        <button onclick="sendMessage()">Verstuur</button>
+    </div>
+</div>
+
+<script>
+
+function sendMessage() {
+    let inputField = document.getElementById("userInput");
+    let input = inputField.value.toLowerCase();
+    if (input === "") return;
+
+    addMessage(input, "user");
+    let response = getBotResponse(input);
+    setTimeout(() => addMessage(response, "bot"), 500);
+
+    inputField.value = "";
+}
+
+function addMessage(text, sender) {
+    let chatBox = document.getElementById("chatBox");
+    let message = document.createElement("div");
+    message.classList.add("message", sender);
+    message.innerText = text;
+    chatBox.appendChild(message);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function getBotResponse(input) {
+
+    // Studieplanning
+    if (input.includes("planning") || input.includes("plannen")) {
+        return "Wanneer is je toets? Als je me vertelt over hoeveel dagen, maak ik een planning voor je.";
+    }
+
+    // Toets morgen
+    if (input.includes("morgen")) {
+        return "Als je toets morgen is, raad ik aan om vandaag minimaal 2 tot 3 uur gefocust te leren.";
+    }
+
+    // Stress
+    if (input.includes("stress")) {
+        return "Probeer in blokken van 25 minuten te leren en neem daarna 5 minuten pauze. Dat helpt tegen stress!";
+    }
+
+    // Cijfer berekenen
+    if (input.includes("gemiddelde")) {
+        return "Typ je cijfers gescheiden door komma’s, bijvoorbeeld: 6,7,8";
+    }
+
+    // Cijfers verwerken
+    if (input.match(/^\d+(,\d+)*$/)) {
+        let cijfers = input.split(",").map(Number);
+        let totaal = cijfers.reduce((a, b) => a + b, 0);
+        let gemiddelde = (totaal / cijfers.length).toFixed(1);
+        return "Je gemiddelde is: " + gemiddelde;
+    }
+
+    // Motivatie
+    if (input.includes("motivatie")) {
+        return "Je kunt dit! Begin gewoon 10 minuten. Vaak ga je daarna vanzelf door.";
+    }
+
+    return "Dat begrijp ik nog niet helemaal. Kun je het anders formuleren?";
+}
+
+</script>
+
+</body>
+</html>
+
